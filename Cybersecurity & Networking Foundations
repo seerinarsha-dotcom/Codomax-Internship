@@ -1,0 +1,128 @@
+Cybersecurity & Networking Foundations: Learning Note
+ Name: Arsha Seerin
+ Internship: Cybersecurity & Ethical Hacking (Codomax)
+ Date: 26 November 2026
+
+1. Key Objectives
+Learn cybersecurity fundamentals (CIA Triad, threats, attack surfaces) and networking (IP, MAC, ports, protocols).
+Understand the OSI and TCP/IP models, core protocols (HTTP/HTTPS, DNS, DHCP), and authentication/authorization basics.
+Set up a safe security lab, analyze network information, and identify ports and services in a controlled environment.
+Document setups and findings in a Cybersecurity Fundamentals Report and a Practical Lab Record.
+
+2. Cybersecurity Fundamentals
+CIA Triad
+The CIA Triad is the basic model for thinking about security.
+Confidentiality: Data is visible only to authorized people. Example: a bank app shows account details only after login.
+Integrity: Data stays accurate and unaltered unless an authorized person changes it. Example: a downloaded file's checksum confirms it wasn't tampered with.
+Availability: Authorized users can access data and systems when they need them. Example: a website stays online during high traffic because it runs on several servers.
+Threats and Attack Surface
+A threat is anything with the potential to harm a system, network, device, application, or data. A threat doesn't require an attack to have happened yet.
+An attack surface is every point through which an attacker could interact with or compromise a system. Think of a house: every door and window is an entry point. In IT, open ports, login pages, and USB ports are examples.
+
+Threat
+Phishing
+Tricks users into revealing credentials or sensitive information
+A fake bank email linking to a copy of the bank's login page
+Malware
+Damages systems, steals data, or disrupts operations
+A downloaded attachment that encrypts files and demands payment (ransomware)
+Brute-force attack
+Guesses credentials through repeated attempts
+A script trying thousands of common passwords
+Insider threat
+A trusted person misuses access, intentionally or accidentally
+An employee copying customer records to a personal drive
+DDoS (Distributed Denial of Service)
+Overwhelms a service with excessive traffic
+Many compromised devices flooding a website until it's unreachable
+
+3. Networking Basics
+Addresses and Local Networks
+IP address: A logical address that identifies a device on a network. It can change.
+MAC address: A hardware address burned into a network card. It identifies the device on its local network.
+LAN (Local Area Network): A network within one home, office, or building.
+Router and default gateway: The router connects a LAN to other networks. The default gateway is the router's address that devices send traffic to when the destination is outside the LAN.
+ARP (Address Resolution Protocol): Maps an IP address to a MAC address on the local network.
+Public and private IP: Private addresses (such as 192.168.x.x) are used inside a LAN. Public addresses are used on the internet.
+NAT (Network Address Translation): Lets many private devices share one public IP address.
+IP conflicts and allocation: Two devices with the same IP cause conflicts. DHCP assigns addresses automatically to prevent this.
+DNS (Domain Name System): Translates names like example.com into IP addresses.
+Transport and Diagnostics
+TCP (Transmission Control Protocol): Reliable delivery. It confirms packets arrive and resends lost ones. A connection starts with a three-way handshake (SYN, SYN-ACK, ACK).
+UDP (User Datagram Protocol): Faster, with no delivery guarantee. Used for things like video calls and DNS queries.
+Packet fragmentation and loss: Large data is split into packets. Lost packets are retransmitted by TCP.
+ICMP (Internet Control Message Protocol): Sends status and error messages. Ping and traceroute use it.
+Ping: Checks whether a host responds. A "request timeout" can mean packet loss, a blocked response, or a host that is down.
+TTL (Time To Live): A counter in each packet that drops by one at every router, which prevents packets from looping forever. Traceroute uses TTL to list the routers along a path.
+Firewalls: Can block ICMP replies, which is why a host may not answer ping even when it's online.
+Ports and Connections
+A port is a numbered endpoint on a device that identifies which service should receive traffic.
+Ephemeral ports are temporary ports assigned to a client for the length of a connection.
+Well-known ports are standard ports for common services.
+Port
+Service
+22
+SSH (secure remote login)
+53
+DNS
+80
+HTTP (unencrypted web)
+443
+HTTPS (encrypted web)
+
+Client and server: A client requests a service. A server provides it.
+netstat: Lists active connections and listening ports on your computer.
+TCP connection states: ESTABLISHED (active connection), CLOSE_WAIT (the other side closed, waiting for the local side to close), TIME_WAIT (connection closed, waiting before the port is reused).
+
+4. OSI and TCP/IP Models
+The OSI model describes network communication in seven layers:
+Physical
+Data Link (MAC addresses)
+Network (IP addresses)
+Transport (TCP, UDP, ports)
+Session
+Presentation
+Application (HTTP, DNS, DHCP)
+The TCP/IP model is the practical version used on the internet, with four layers: Network Access, Internet, Transport, and Application. The layers map onto each other, so OSI is useful for understanding and TCP/IP is what real networks use.
+
+5. Core Protocols
+HTTP and HTTPS: Web communication. HTTPS adds encryption with TLS.
+DNS: Name-to-address lookup.
+DHCP (Dynamic Host Configuration Protocol): Automatically gives devices an IP address, subnet mask, gateway, and DNS server when they join a network.
+
+6. Authentication and Authorization
+Authentication answers "who are you?" It verifies identity, for example with a password, fingerprint, or one-time code.
+Authorization answers "what are you allowed to do?" It decides which actions an identity may perform, such as reading or writing a file.
+Authentication always happens first. The system must know who you are before it can decide what you may do.
+
+7. Lab Work: Identifying Ports and Services
+Lab environment: Personal Windows computer, scanned only at localhost (127.0.0.1). No external or network devices were scanned.
+Tools used:
+Command Prompt: ipconfig /all to record IP, MAC, and gateway
+Nmap (through Zenmap, Intense scan): nmap -T4 -A -v localhost
+Results:
+Port
+State
+Service
+Version
+Notes
+135/tcp
+open
+msrpc
+Microsoft Windows RPC
+Windows internal communication
+445/tcp
+open
+microsoft-ds
+Not detected
+Windows file sharing (SMB); a common attack target
+5357/tcp
+open
+http
+Microsoft HTTPAPI httpd 2.0
+Local Windows service for network discovery
+
+Nmap reported 997 of the 1,000 scanned ports as closed. These were hidden in the output to keep it short.
+What I learned: Open ports are part of the attack surface. Port 445 needs the most attention, because SMB has been exploited in major attacks such as WannaCry. Services that aren't needed should be turned off or blocked by a firewall.
+
+
