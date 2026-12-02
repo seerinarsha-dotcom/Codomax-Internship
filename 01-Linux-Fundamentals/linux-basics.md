@@ -36,8 +36,5 @@ To understand Linux terminal basics, file management, and directory navigation.
 - Kali Linux
 - Linux Terminal
 
-## Evidence
-Add screenshots of the commands and their outputs here.
-
 ## Status
-Completed / In Progress
+Completed 
