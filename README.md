@@ -18,29 +18,6 @@ This repository documents my learning, practical exercises, tools, and hands-on 
 - Metasploitable 2 Discovery and Enumeration
 - Service and Network Traffic Analysis
 
-## Repository Structure
-
-```text
-Codomax-Internship/
-│
-├── 01-Linux-Fundamentals/
-│   ├── screenshots/
-│   ├── burp-suite-fundamentals.md
-│   ├── dns-domain-information.md
-│   ├── file-permissions.md
-│   ├── http-requests-and-responses.md
-│   ├── linux-basics.md
-│   ├── network-enumeration-nmap.md
-│   ├── owasp-zap-fundamentals.md
-│   ├── passive-vs-active-recon.md
-│   ├── processes-services-logs.md
-│   ├── service-and-network-traffic-analysis.md
-│   └── wireshark-packet-analysis.md
-│
-├── Cybersecurity & Networking Foundations
-└── Practical Lab Record.pdf
-```
-
 ## Tools Used
 
 - Kali Linux
